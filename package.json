@@ -1,7 +1,8 @@
 {
   "name": "basic-informational-site",
   "version": "1.0.0",
-  "description": "",
+  "type": "module",
+  "description": "This is a project from the Odin curriculum that will serve as practice to understanding HTTP and node.js.",
   "main": "index.js",
   "scripts": {
     "dev": "node index.js",
