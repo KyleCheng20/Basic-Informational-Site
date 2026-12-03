@@ -1,9 +1,130 @@
+@font-face {
+    font-family: "Geist";
+    src: url("./assets/fonts/Geist/Geist-VariableFont_wght.ttf");
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --bg-color: #1e242e;
+    --gray: #bac1cc;
+    --accent: #fc7632;
+    --base-transition: ease 0.2s;
+}
+
 body {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    font-family: "Geist";
+}
+
+header {
+    width: 100%;
+    padding: 2.5rem 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: end;
+    width: 70%;
+    gap: 3rem;
+}
+
+ul li {
+    align-self: center;
+}
+
+li a {
+    color: white;
+    font-size: 1.15rem;
+    color: var(--gray);
+    transition: var(--base-transition);
+    text-align: center;
+}
+
+li a:hover {
+    color: var(--accent);
+}
+
+a {
+    text-decoration: none;
+}
+
+main {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    flex: 1;
+    gap: 1rem;
+    color: white;
+    margin-top: 2rem;
+    width: 100%;
+}
+
+main h1 {
+    justify-self: center;
+}
+
+main p {
+    align-self: center;
+    justify-self: center;
+}
+
+.error-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-main a {
+    color: var(--accent);
+    transition: var(--base-transition);
+}
+
+.error-main a:hover {
+    color: var(--gray);
+}
+
+footer {
+    margin-top: auto;
+    padding: 1rem;
+    color: var(--gray);
+    font-size: 1.1rem;
+}
+
+footer a {
+    color: var(--gray);
+    position: relative;
+}
+
+footer a::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: var(--gray);
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: var(--base-transition);
+}
+
+footer a:hover::after {
+    width: 0;
 }

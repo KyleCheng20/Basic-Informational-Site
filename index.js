@@ -21,18 +21,20 @@ const server = http.createServer((req, res) => {
             break;
         case "/style.css":
             fileName = "style.css";
+            contentType = "text/css";
             statusCode = 200;
+            break;
+        case "/assets/fonts/Geist/Geist-VariableFont_wght.ttf":
+            fileName = "assets/fonts/Geist/Geist-VariableFont_wght.ttf";
+            statusCode = 200;
+            contentType = "font/ttf";
             break;
         default:
             fileName = "404.html";
             statusCode = 404;
     }
 
-    if(fileName === "style.css") {
-        contentType = "text/css";
-    }
-
-    fs.readFile(fileName, "utf8", (err, data) => {
+    fs.readFile(fileName, (err, data) => {
         if(err) {
             console.log(err);
             res.writeHead(500);
